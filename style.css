@@ -222,7 +222,7 @@ summary, .history li { padding: 12px 4px; font-weight: 700; }
 
 /* ---------- footer, toast, bottom nav ---------- */
 body:is([data-route="dirigir"], [data-route="tarjeta"], [data-route="comprobar"], [data-route="jugadores"], [data-route="ayuda"]) .foot { display: none; }
-.foot .kit-install { font-size: .95rem; min-height: 44px; padding: 8px 14px; background: var(--card); color: var(--ink); }
+.foot .kit-install, .foot .kit-share-app { font-size: .95rem; min-height: 44px; padding: 8px 14px; background: var(--card); color: var(--ink); }
 .foot { text-align: center; font-size: 0.82rem; color: var(--muted); padding: 26px 0 8px; }
 .foot p { margin: 8px 0; }
 .foot .ver a { text-decoration: none; }

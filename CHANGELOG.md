@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## [1.2.0] - 2026-12-28
+### Added
+- Share the app: a button in the footer sends its name and address to somebody (kit 1.9.0).
+- Service worker cache `bingo-musical-1.2.0`.
+
 ## [1.1.1] - 2026-12-28
 ### Cambios
 - La lista de jugadores va en una sola columna, para leer mejor el orden.
