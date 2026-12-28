@@ -7,7 +7,7 @@ A Spanish-only musical bingo game for phones. Cinta is a cassette with a face. P
 - `index.html`, `style.css`: the shell and the look (tokens on `:root`, light and dark). `kit/intro.js` in `<head>` decides the intro before the first paint.
 - `app.js`: the core as `window.App` (storage, data, router, mascot lines, the hub) on the kit (languages, footer, install, What's new, updates). **`VERSION` here must match `CHANGELOG.md` and `CACHE` in `sw.js`.**
 - `kit/` is shared with the other apps and updated by the kit workflow.
-- `game.js` holds shared controls and help. `player.js` and `host.js` register routes and actions.
+- `game.js` holds shared controls and help. `player.js`, `roster.js` (the host's players) and `host.js` register routes and actions.
 - Pure rules are UMD files with no DOM, tested in `scripts/test.mjs`: `bingo.js`.
 - `fx.js`: effects only (intro, bursts, eyes). Never changes data; everything is skipped with `prefers-reduced-motion`. `?intro` forces the intro.
 - `mascot.js`: Cinta as SVG (`Mascot.svg(pose)`, `Mascot.head(pose)`), UMD so the scripts reuse it.

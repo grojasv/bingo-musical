@@ -109,6 +109,19 @@ test('completion draw: earliest row in play order, gaps, later checks and undo',
   assert.deepEqual(at(13), { line: 6, bingo: null });
 });
 
+test('players: Spanish order, tidy names, no repeated name or card, corrections', () => {
+  const add = (list, name, number, was) => Bingo.enroll(list, { name, number }, was);
+  let list = [];
+  for (const [name, n] of [['Zoe', 100], ['  tía   Ana ', 101], ['Álvaro', 102], ['Ñico', 103], ['Nuria', 104], ['Oto', 105]]) list = add(list, name, n).players;
+  assert.deepEqual(list.map((p) => p.name), ['Álvaro', 'Nuria', 'Ñico', 'Oto', 'tía Ana', 'Zoe']);
+  assert.equal(add(list, 'Eva', 100).clash, 'number');
+  assert.equal(add(list, 'alvaro', 200).clash, 'name');
+  assert.deepEqual(add(list, 'Zoe', 200, 100).players.at(-1), { name: 'Zoe', number: 200 });
+  assert.equal(add(list, 'Zoe', 102, 100).by.name, 'Álvaro');
+  assert.equal(add(list, 'Zoe', 100, 100).players.length, 6);
+  for (const bad of [null, {}, 'x', [null, { name: 'Ana' }, { name: 3, number: 100 }, { name: 'Ana', number: 99 }]]) assert.deepEqual(Bingo.roster(bad), []);
+});
+
 // ---------- the mascot ----------
 test('mascot: every pose draws, with the parts the app animates, and no text or external assets', () => {
   for (const pose of Mascot.POSES) {

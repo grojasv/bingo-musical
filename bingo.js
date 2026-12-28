@@ -73,5 +73,20 @@
       new Set(game.order).size === count && game.order.every((n) => Number.isInteger(n) && n > 0 && n <= count) &&
       Number.isInteger(game.drawn) && game.drawn >= 0 && game.drawn <= count;
   }
-  return { card, check, completedAt, validNumber, shuffle, fingerprint, validGame, size, columns };
+  // The host's players, by name as in a Spanish phone book. A card number identifies one player.
+  function roster(saved) {
+    return (Array.isArray(saved) ? saved : [])
+      .filter((p) => typeof p?.name === 'string' && p.name && validNumber(p.number))
+      .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base', numeric: true }) || a.number - b.number);
+  }
+  // Add a player, or correct the one who had the card `was`. Names and numbers never repeat.
+  function enroll(players, { name, number }, was = null) {
+    name = name.trim().replace(/\s+/g, ' ');
+    const others = players.filter((p) => p.number !== was);
+    const same = (p) => !p.name.localeCompare(name, 'es', { sensitivity: 'base' });
+    const taken = others.find((p) => p.number === number), twin = others.find(same);
+    if (taken || twin) return { clash: taken ? 'number' : 'name', by: taken || twin };
+    return { players: roster([...others, { name, number }]) };
+  }
+  return { roster, enroll, card, check, completedAt, validNumber, shuffle, fingerprint, validGame, size, columns };
 });

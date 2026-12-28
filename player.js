@@ -20,9 +20,12 @@
     if (changed) saveMarks();
     return { changed, ...result };
   }
+  function reset(ed, n) {
+    save(marksKey(ed.id, n), { fingerprint: ed.fingerprint, marks: [], lineDone: false, bingoDone: false, updated: Date.now() });
+  }
   function newCard(ed, previous) {
     const next = 100 + ((previous - 100 + 1 + Math.floor(Math.random() * 899)) % 900);
-    save(marksKey(ed.id, next), { fingerprint: ed.fingerprint, marks: [], lineDone: false, bingoDone: false, updated: Date.now() });
+    reset(ed, next);
     return '#/tarjeta/' + ed.id + '/' + next;
   }
   acts.join = () => {
@@ -31,8 +34,9 @@
     if (!Bingo.validNumber(last)) return App.go(base + (100 + Math.floor(Math.random() * 900)));
     const key = marksKey(ed.id, last), stored = read(key);
     if (stored?.fingerprint === ed.fingerprint && stored.marks?.length && (stored.bingoDone || Date.now() - stored.updated > sixHours)) {
-      return App.choose('¿Sigues con la tarjeta ' + last + '?',
-        { label: 'Tarjeta nueva', primary: true, run: () => App.go(newCard(ed, last)) },
+      const again = { label: 'Jugar otra vez', primary: true, run() { reset(ed, last); App.go(base + last); } };
+      return App.choose('¿Sigues con la tarjeta ' + last + '?', ...(stored.bingoDone ? [again] : []),
+        { label: 'Tarjeta nueva', primary: !stored.bingoDone, run: () => App.go(newCard(ed, last)) },
         { label: 'Seguir', run() {
           const latest = read(key);
           if (latest) save(key, { ...latest, updated: Date.now() });
@@ -48,10 +52,9 @@
     else change();
   };
   acts.clear = () => App.ask('¿Borramos todas las marcas?', 'Borrar marcas', () => {
-    marks = [];
-    lineDone = bingoDone = false;
-    saveMarks();
-    App.route();
+    reset(edition, number);
+    if (location.hash === path()) App.route();
+    else acts.resume(); // from the giant number
   });
 
   function refresh() {
@@ -59,9 +62,8 @@
     const button = $('sing'), extra = $('line-action');
     $('clear').disabled = !marks.length;
     button.disabled = !bingo && (!rows.length || lineDone);
-    button.dataset.act = bingoDone ? 'other' : 'sing';
-    $('other').hidden = bingoDone;
-    if (bingoDone) button.innerHTML = icon('ticket') + 'Otra tarjeta';
+    button.dataset.act = bingoDone ? 'clear' : 'sing';
+    if (bingoDone) button.innerHTML = icon('ticket') + 'Jugar otra vez';
     else if (!button.disabled) button.innerHTML = icon('mic') + (bingo ? '¡Cantar bingo!' : '¡Cantar línea!');
     else if (lineDone) button.textContent = missing.length === 1 ? 'Falta 1 para bingo' : `Faltan ${missing.length} para bingo`;
     else button.textContent = marks.length ? `${marks.length} de ${Bingo.size} marcadas` : 'Toca las canciones que suenen';
@@ -113,8 +115,9 @@
       <div class="art">${mascot(bingo ? 'cheer' : 'sing')}</div>
       <h2>${bingo ? '¡Bingo!' : '¡Línea!'}</h2>
       <div class="winning-number">Tarjeta<strong>${number}</strong></div>
-      ${bingo ? `<button class="btn" data-act="other">${icon('ticket')} Otra tarjeta</button>
+      ${bingo ? `<button class="btn" data-act="clear">${icon('ticket')} Jugar otra vez</button>
         <div class="tools"><button class="plain" data-act="resume">Volver a mi tarjeta</button>
+        <button class="plain" data-act="other">Otra tarjeta</button>
         <button class="plain share-btn" data-act="share">${icon('share')} Compartir</button></div>` :
         '<button class="btn" data-act="resume">Volver a mi tarjeta</button>'}
     </section>`;

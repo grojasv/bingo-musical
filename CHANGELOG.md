@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## [1.1.0] - 2026-12-28
+### Novedades
+- Lista de jugadores para quien dirige: nombre y número de tarjeta, por orden alfabético, sin repetir ninguno. Se puede corregir, quitar o vaciar.
+- Al comprobar se toca el nombre de quien ha cantado. También se puede escribir otro número.
+- En la siguiente partida todos conservan su tarjeta. Tras el bingo, «Jugar otra vez» borra las marcas.
+- Caché `bingo-musical-1.1.0`.
+
 ## [1.0.0] - 2026-12-28
 ### Novedades
 - Navidad 2026 con tarjetas de doce canciones, marcas guardadas y celebraciones de línea y bingo.

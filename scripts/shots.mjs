@@ -75,7 +75,7 @@ async function capture(width, height, colorScheme) {
     await click('.kit-sheet-x');
     await click('[data-act=resume]'); await page.waitForSelector('.player'); await shot('tras-bingo');
     await click('.brand'); await click('[data-act=join]'); await shot('repetir');
-    await click('.confirm .alt'); await page.waitForSelector('.player');
+    await click('.confirm button:last-child'); await page.waitForSelector('.player');
   }
   const game = async (drawn) => page.evaluate((drawn) => {
     const { id, songs, fingerprint } = App.edition();
@@ -83,6 +83,14 @@ async function capture(width, height, colorScheme) {
     const order = [...card, ...songs.map((s) => s.n).filter((n) => !card.includes(n))];
     App.save('game.' + id, { order, drawn, fingerprint, opened: [] });
   }, drawn);
+  if (all) {
+    await goto('jugadores', '.roster'); await shot('sin-jugadores');
+    await page.evaluate(() => App.save('players.' + App.edition().id, ['Abuela', 'Álvaro', 'Bea', 'Carlos', 'Lucía', 'Maximiliano', 'Tía Mari Carmen', 'Óscar', 'Zoe', 'Papá', 'Marta', 'Hugo'].map((name, i) => ({ name, number: 494 + i }))));
+    await goto('ayuda', '.guide'); await goto('jugadores', '.roster'); await shot('jugadores');
+    await page.locator('.person').nth(6).click(); await shot('cambiar-jugador');
+    await goto('dirigir', '.start'); await shot('invitar-jugadores');
+    await goto('ayuda', '.guide');
+  }
   await game(8);
   await goto('dirigir', '.spotify'); await shot('dirigir');
   if (all) {

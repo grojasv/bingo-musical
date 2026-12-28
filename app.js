@@ -1,5 +1,5 @@
 window.App = (() => {
-  const VERSION = '1.0.0'; // keep in sync with CHANGELOG.md and CACHE in sw.js (scripts/validate.mjs checks)
+  const VERSION = '1.1.0'; // keep in sync with CHANGELOG.md and CACHE in sw.js (scripts/validate.mjs checks)
   // The names below come from app.json (node kit/tools/app-json.mjs checks that they agree, and --write sets them).
   const ID = 'bingo-musical'; // the repo name: intro key, cache name, URL
   const STORE = 'bingo-musical'; // the storage prefix: the repo name too, unless an older app keeps its own

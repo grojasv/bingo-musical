@@ -4,7 +4,7 @@ Use Node and Google Chrome. The app has no build step. Run `npm install` once, t
 
 ## Files
 
-- `app.js` starts the kit, loads the edition index and content, then routes. `game.js` provides the shared card markup, help and actions. `player.js` and `host.js` own their respective flows.
+- `app.js` starts the kit, loads the edition index and content, then routes. `game.js` provides the shared card markup, help and actions. `player.js`, `roster.js` (the player list) and `host.js` own their respective flows.
 - `bingo.js` is a DOM-free UMD module used by Node and the browser. The mapping and persistence contract are in [SPEC.md](../SPEC.md).
 - `mascot.js`, `fx.js`, `sound.js` and `style.css` provide Cinta, motion, audio and the two themes. Use `npm run speech` after changing the lines. See [Speech](SPEECH.md).
 - `app.json` defines the identity. Run `node kit/tools/app-json.mjs --write` after a change. The [kit](https://github.com/grojasv/rvlabs-skeleton/blob/main/docs/KIT.md) is vendored intact.

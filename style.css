@@ -185,6 +185,29 @@ summary, .history li { padding: 12px 4px; font-weight: 700; }
 .check label { font-size: 1.2rem; font-weight: 700; }
 .check input { width: 100%; padding: 8px; text-align: center; font-size: 3.5rem; border: 3px solid var(--navy); background: var(--paper);
   color: var(--print); border-radius: 14px; font-weight: 900; letter-spacing: .12em; }
+/* The host's players. */
+.roster, .who { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.roster form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.roster label { flex: 3 1 9rem; min-width: 0; font-weight: 700; }
+.roster label + label { flex: 1 1 5.5rem; }
+.roster input { display: block; width: 100%; min-height: 52px; padding: 6px 10px; font-size: 1.25rem; font-weight: 700;
+  border: 3px solid var(--navy); border-radius: 12px; background: var(--paper); color: var(--print); }
+.roster form .btn { flex: 1 1 100%; }
+.roster p { text-align: center; text-wrap: balance; }
+#hint { color: var(--muted); }
+#problem { font-weight: 700; }
+#problem:empty { display: none; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.people:empty { display: none; }
+.person { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 100%; min-height: 52px; padding: 6px 10px;
+  text-align: left; font-size: 1rem; font-weight: 700; background: var(--paper); color: var(--print); border: 2px solid var(--navy); border-radius: 11px; box-shadow: 0 2px 0 var(--shade); }
+.person span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.person b { background: var(--orange); color: var(--navy); border-radius: 6px; padding: 0 6px; }
+.person[aria-current] { background: var(--yellow); color: var(--navy); }
+.who { text-align: center; margin-bottom: 22px; }
+.who h2 { font-size: 1.4rem; }
+.who + .check { min-height: 0; }
+.who + .check input { font-size: 1.8rem; }
 .verdict { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .verdict .mini { width: 64px; flex: none; }
 .verdict h2 { font-size: 1.28rem; }
@@ -198,7 +221,7 @@ summary, .history li { padding: 12px 4px; font-weight: 700; }
 .news p { margin: 2px 0 0; }
 
 /* ---------- footer, toast, bottom nav ---------- */
-body:is([data-route="dirigir"], [data-route="tarjeta"], [data-route="comprobar"], [data-route="ayuda"]) .foot { display: none; }
+body:is([data-route="dirigir"], [data-route="tarjeta"], [data-route="comprobar"], [data-route="jugadores"], [data-route="ayuda"]) .foot { display: none; }
 .foot .kit-install { font-size: .95rem; min-height: 44px; padding: 8px 14px; background: var(--card); color: var(--ink); }
 .foot { text-align: center; font-size: 0.82rem; color: var(--muted); padding: 26px 0 8px; }
 .foot p { margin: 8px 0; }

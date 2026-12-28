@@ -31,6 +31,7 @@
     play: 'M6 3l14 9-14 9z', help: 'M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2 M12 17v.2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
     next: 'M4 5l10 7-10 7z M19 5v14', undo: 'M8 5L3 10l5 5 M4 10h10q6 0 6 6v3',
     check: 'M4 12l5 5L20 6', mic: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z M5 10v1a7 7 0 0 0 14 0v-1 M12 18v4 M9 22h6',
+    people: 'M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M1 21v-2q0-4 7-4t7 4v2 M15 4a4 4 0 0 1 0 8 M18 15q5 1 5 4v2',
     qr: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4 M14 21h2 M21 14h.1',
     share: 'M12 15V2m-5 5 5-5 5 5 M6 10H4v11h16V10h-2',
     note: 'M9 17V6l11-3v11 M9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M20 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
@@ -97,7 +98,7 @@
       <div class="art">${mascot('sing')}</div>
       <ol>
         <li><b>Una persona pone la música.</b> Elige «Dirigir la partida» y abre cada canción en Spotify Premium.</li>
-        <li><b>Los demás piden tarjeta.</b> Tocan cada canción que suena. Si se equivocan, vuelven a tocarla.</li>
+        <li><b>Los demás piden tarjeta.</b> Dicen su nombre y número, y tocan cada canción que suena. Si se equivocan, vuelven a tocarla.</li>
         <li><b>Quien canta enseña su número.</b> Una fila completa es línea. Toda la tarjeta es bingo.</li>
       </ol>
       <a class="btn" href="#/">¡A jugar!</a>
@@ -106,7 +107,7 @@
   // Safari and Chrome release the lock when hidden. Reacquire on return,
   // and release a late request if we left the game while it was pending.
   let lock, pending = false;
-  const playing = () => ['dirigir', 'comprobar', 'tarjeta'].includes(document.body.dataset.route);
+  const playing = () => ['dirigir', 'jugadores', 'comprobar', 'tarjeta'].includes(document.body.dataset.route);
   const wantsLock = () => !document.hidden && playing();
   async function wake() {
     if (!wantsLock()) {

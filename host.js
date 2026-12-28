@@ -17,7 +17,7 @@
     qr.make();
     return `<div class="invite">
       <h2>${changed ? '¡Lista nueva, partida nueva!' : '¡Todos a jugar!'}</h2>
-      <p>${restart ? 'Pedid todos «Otra tarjeta».' : 'Escanea el código para pedir tu tarjeta.'}</p>
+      <p>${restart ? 'La misma tarjeta para todos. Tocad «Borrar marcas».' : 'Escanea el código, pide tarjeta y di tu nombre y número.'}</p>
       <div class="qr" role="img" aria-label="Código para entrar en Bingo Musical">${qr.createSvgTag({ scalable: true })}</div>
       <strong>${esc(new URL(url).host)}</strong>
       ${late ? '<p>¿Alguien llega tarde? Comprueba su tarjeta y enséñale qué marcar.</p>' : ''}
@@ -51,7 +51,10 @@
       if (changed) save(key(), blank());
       view.innerHTML = `<section class="start">
         ${invitation({ changed, restart: game?.restart })}
-        <button class="btn" id="next" data-act="next">${icon('play')} Primera canción</button>
+        <div class="pair">
+          <a class="btn alt" href="#/jugadores">${App.players.label()}</a>
+          <button class="btn" id="next" data-act="next">Primera canción</button>
+        </div>
         <p>Necesitas Spotify Premium para poner la música.</p>
       </section>`;
       return;
@@ -69,6 +72,7 @@
       <div class="tools">
         <button class="plain" data-act="undo">${icon('undo')} Deshacer</button>
         <button class="plain" data-act="invite">${icon('qr')} Invitar</button>
+        <a class="plain" href="#/jugadores">${icon('people')} ${App.players.label()}</a>
       </div>
       ${historyList(numbers)}
       <button class="plain restart" data-act="restart">Nueva partida</button>
@@ -161,7 +165,8 @@
         ${game?.lineWon ? '<button class="plain" data-act="revoke">Deshacer línea</button>' : ''}
       </div>
     </section>`;
-    App.heading('Tarjeta ' + number, App.edition().name, '#/dirigir');
+    const who = App.players.name(number);
+    App.heading((who ? who + ' · ' : '') + 'Tarjeta ' + number, App.edition().name, '#/dirigir');
     window.scrollTo(0, 0);
     // A row alone cannot confirm a shouted bingo. Wait for an explicit award.
     if (awarded || (action === 'check' && bingo)) {
@@ -180,9 +185,10 @@
   function check() {
     if (read(key()) && !current()) return location.replace('#/dirigir');
     App.heading('Comprobar tarjeta', App.edition().name, '#/dirigir');
-    view.innerHTML = `<form class="check">
-      <div class="art">${mascot('wait')}</div>
-      <label for="number">Número de tarjeta</label>
+    const people = App.players.picker();
+    view.innerHTML = `${people}<form class="check">
+      ${people ? '' : `<div class="art">${mascot('wait')}</div>`}
+      <label for="number">${people ? 'O escribe otro número' : 'Número de tarjeta'}</label>
       <input id="number" inputmode="numeric" pattern="[1-9][0-9]{2}" maxlength="3" autocomplete="off" placeholder="000" required>
       <button class="btn" disabled>Comprobar</button>
       <a class="plain" href="#/dirigir">Volver a la partida</a>
@@ -195,6 +201,7 @@
       verdict(Number(field.value));
     };
   }
+  acts.pick = (el) => verdict(Number(el.dataset.number));
   acts.another = check;
   App.routes.comprobar = { render: check };
   window.addEventListener('storage', (event) => {
