@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## [1.1.1] - 2026-12-28
+### Cambios
+- La lista de jugadores va en una sola columna, para leer mejor el orden.
+- Caché `bingo-musical-1.1.1`.
+
 ## [1.1.0] - 2026-12-28
 ### Novedades
 - Lista de jugadores para quien dirige: nombre y número de tarjeta, por orden alfabético, sin repetir ninguno. Se puede corregir, quitar o vaciar.
