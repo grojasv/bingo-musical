@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<style>.mascot-deco,.mascot-shadow,.mascot-spark,.mascot-steam,.mascot-confetti,.mascot-dots,.mascot-drop,.mascot-glow,.mascot-puffs,.mascot-puff,.mascot-zzz,.mascot-mark,.mascot-bubbles{display:none!important}</style>
+<defs><filter id="edge" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="4.69"/>
+<feComponentTransfer result="grown"><feFuncA type="linear" slope="14" intercept="-1.1"/></feComponentTransfer>
+<feFlood flood-color="#1c2354"/><feComposite in2="grown" operator="in"/>
+<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" fill="#a890ff"/>
+<g filter="url(#edge)"><svg x="25.81" y="25.81" width="460.38" height="460.38" overflow="visible" xmlns="http://www.w3.org/2000/svg" viewBox="24 33 152 152" class="mascot-svg mascot-head pose-idle" role="img" aria-label="Cinta">
+    <g class="mascot-pose">
+      <g class="mascot-body">
+        
+        
+        <clipPath id="mclip0-i"><rect x="32" y="62" width="136" height="94" rx="14"/></clipPath>
+      <clipPath id="mlabel1-i"><rect x="43" y="72" width="114" height="61" rx="7.5"/></clipPath>
+      <rect x="32" y="62" width="136" height="94" rx="14" fill="#ff6b3d"/>
+      <g clip-path="url(#mclip0-i)">
+        <rect x="32" y="62" width="136" height="10" fill="#ff9673"/>
+        <path d="M32,147 H168 V156 H32 Z M160,62 H168 V156 H160 Z" fill="#de4c23" opacity="0.6"/>
+        <path d="M46,66.5 H88" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+      </g>
+      <rect x="32" y="62" width="136" height="94" rx="14" fill="none" stroke="#1c2354" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="40" cy="70" r="2.2" fill="#1c2354"/><circle cx="160" cy="70" r="2.2" fill="#1c2354"/><circle cx="40" cy="148" r="2.2" fill="#1c2354"/><circle cx="160" cy="148" r="2.2" fill="#1c2354"/>
+      <rect x="43" y="72" width="114" height="61" rx="7.5" fill="#ffffff"/>
+      <g clip-path="url(#mlabel1-i)">
+        <rect x="43" y="72" width="114" height="4.6" fill="#ffe14a"/>
+        <rect x="43" y="76.6" width="114" height="3.4" fill="#8fdcd3"/>
+      </g>
+      <rect x="43" y="72" width="114" height="61" rx="7.5" fill="none" stroke="#1c2354" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M62,156 L69,137 L131,137 L138,156 Z" fill="#ffe14a" stroke="#1c2354" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M72,140.5 H128" stroke="#fff3a6" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M64,152.5 H136" stroke="#e5be17" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="81" cy="147" r="2.9" fill="#1c2354"/>
+      <circle cx="119" cy="147" r="2.9" fill="#1c2354"/>
+      <rect x="96" y="145" width="8" height="4" rx="2" fill="#1c2354"/>
+      <rect x="52" y="89" width="96" height="37" rx="18.5" fill="#1c2354"/>
+        <ellipse cx="53.5" cy="127.5" rx="6.6" ry="3.5" fill="#ff8fb3" opacity="0.82"/>
+      <ellipse cx="146.5" cy="127.5" rx="6.6" ry="3.5" fill="#ff8fb3" opacity="0.82"/>
+      <path d="M53,95 Q48.5,92.5 46.5,89 M56,91 Q53.5,87.5 52.5,84.5 M147,95 Q151.5,92.5 153.5,89 M144,91 Q146.5,87.5 147.5,84.5" fill="none" stroke="#1c2354" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/><g class="mascot-eyes">
+      <circle cx="70.5" cy="107.5" r="13.5" fill="#ffffff"/>
+       <circle cx="70.5" cy="107.5" r="11.1" fill="none" stroke="#d8e3f2" stroke-width="2.1" stroke-dasharray="3.6 3.8"/><circle cx="129.5" cy="107.5" r="13.5" fill="#ffffff"/>
+       <circle cx="129.5" cy="107.5" r="11.1" fill="none" stroke="#d8e3f2" stroke-width="2.1" stroke-dasharray="3.6 3.8"/>
+      <g class="mascot-pupils"><g transform="translate(1.5,0.5)"><circle cx="70.5" cy="107.5" r="7.2" fill="#1c2354"/>
+       <circle cx="72.9" cy="105.1" r="2.6" fill="#ffffff"/>
+       <circle cx="68.4" cy="109.9" r="1.2" fill="#ffffff"/><circle cx="129.5" cy="107.5" r="7.2" fill="#1c2354"/>
+       <circle cx="131.9" cy="105.1" r="2.6" fill="#ffffff"/>
+       <circle cx="127.4" cy="109.9" r="1.2" fill="#ffffff"/></g></g>
+    </g>
+      <g class="mascot-mouth"><path d="M89,106 Q100,118.5 111,106" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></g>
+        
+      </g>
+      
+    </g>
+    </svg></g>
+</svg>

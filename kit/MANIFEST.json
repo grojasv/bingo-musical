@@ -1,0 +1,29 @@
+{
+  "kit": "1.8.0",
+  "files": {
+    "VERSION": "3eb1ef94b5890ca727158b106142685c8733b0ace5bcb4cf3f0ac14f9f0643f4",
+    "backup.js": "a0ffd04d213b7fb83d04e88e0f9006d098eafe67c7484c0133c602fd9d591b14",
+    "core.js": "b7d1863f188af7dac565397ec8ed5841d3d915fb94a9037c578cff16efe6324b",
+    "footer.js": "3fc9c597bac3464aa81012318ad7df3ce08d5a57ffff0be8cd171f1e39b7b95c",
+    "i18n.js": "23da1ccc2fbce4c86ad059da86985a768150956e9d2cfa48d2cc204ec04f7040",
+    "install.js": "b9edfa135cfac2773dcadc3319edc3e996143e503e833f0fc7cdefa2f17f325a",
+    "intro.js": "f102ab42c26c63eadc03053700a16ab2e494eca5d41083f569967c30337e501e",
+    "kit.css": "512852987c62bec27e51e6dacdd260cb727594ce4531d7e968db6b33b7537ec8",
+    "news.js": "8e3f31e106ea40aff9ed128c5da92158fe659c0966f129b30a4320561ab50522",
+    "season.js": "2523d8aee7c04b1cac4c1864e74670017725c95db5818ebe73e921cc47dd16c5",
+    "secrets.js": "40f138aaacb452e14568efb9d374ca6a0d685efb5c61a19061e3a81f13b02126",
+    "share.js": "1ecfd93e2acccff795922ff4bff786dbfd34a5464ee9b5767322498ac81854d9",
+    "sound.js": "a0ad7ab4687e5af8d75fb99f224834c1c4a19bc94bd14c95c4220e1cb50c6c34",
+    "speech.js": "00297e0c2672db622d99d50b4d32dfdb120d01df5b3149383127dfb6de7dcd7d",
+    "tools/app-json.mjs": "36cfb8b451342aa663850a6efa1aa1a9a90c475a07b7310912c2f28c1d8c8aeb",
+    "tools/bubble.mjs": "5b0855fa30638d30871d079231c04a5a8cc166d4882ed1db83ae58898520d615",
+    "tools/check.mjs": "2e922fd1b5937d286900719a9e9f8c6b433bff5a3e3f6407f47f52281c529fe2",
+    "tools/costumes.mjs": "b295604007ab64c6e2abf395bb539261a35b555f7ddbfb6f69a69b85d88c8966",
+    "tools/icons.mjs": "6980c2e93061863b1f2f5703d997ddbcb1d6813f8cd411da9a76b3882e2382ba",
+    "tools/langs.mjs": "1269dfe7bccec06f4088718107c7eabe0ee0b399f7f51e9dd214197c786897a1",
+    "tools/release.mjs": "6949284c69850b5f451cefddd0da24727d65c6926b07b64b1362b1171c23b281",
+    "tools/speech.mjs": "cf20c06d0949f70379828869b01602f26493827591e3f20ed7c21f0a77f68c45",
+    "turn.js": "8dadb1e87cb8c186100eb7d61ccf9959ddf8ba624708526f67a5f8e07f9e60b7",
+    "update.js": "8b3bcf2d663e1e2d041bd35c42ad37c0dced1f8597e066aa0b68056f03b9cd7a"
+  }
+}

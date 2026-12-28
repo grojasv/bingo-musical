@@ -1,0 +1,7 @@
+{
+  "hello": { "es": ["¿Echamos una partida?", "¿Jugamos al bingo?"] },
+  "poke": { "es": ["¡A ver quién canta primero!", "¿Me das la vuelta?", "¡Hoy se baila en el salón!"] },
+  "secret": { "es": ["Te cuento un secreto. ¡Por detrás también canto!", "Mi baile secreto es la vuelta de casete."] },
+  "linea": { "es": ["¡Línea! ¡Qué buen oído!"] },
+  "bingo": { "es": ["¡Bingo! ¡Menudo fiestón!"] }
+}

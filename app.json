@@ -1,0 +1,159 @@
+{
+  "id": "bingo-musical",
+  "name": "Bingo Musical",
+  "mascot": "Cinta",
+  "short": "Bingo",
+  "pitch": "Escucha las canciones, márcalas en tu tarjeta y canta línea o bingo con Cinta.",
+  "description": "Bingo musical para jugar en familia: escucha la canción, márcala en tu tarjeta y canta línea.",
+  "langs": [
+    "es"
+  ],
+  "lang": "es",
+  "accept": {
+    "languages": "Spanish only by the owner’s decision.",
+    "lang-switch": "The owner chose Spanish only, so there is no language switch."
+  },
+  "colors": {
+    "light": "#8fdcd3",
+    "dark": "#141a40",
+    "theme": "#1c2354",
+    "og": "#1c2354",
+    "ogInk": "#ffffff",
+    "icon": "#a890ff",
+    "ink": "#1c2354"
+  },
+  "subdomain": "bingo",
+  "url": "https://bingo.rvlabs.app/",
+  "repo": "https://github.com/grojasv/bingo-musical",
+  "birthday": "12-27",
+  "shelf": {
+    "blurb": "Musical bingo for family and friends, hosted by Cinta, a cassette with a face."
+  },
+  "costume": {
+    "into": ".mascot-body",
+    "ink": "#1c2354",
+    "stroke": 3.8,
+    "head": {
+      "x": 100,
+      "y": 67,
+      "w": 72,
+      "tilt": -3
+    },
+    "eyes": {
+      "x": 100,
+      "y": 103,
+      "w": 92
+    },
+    "hand": {
+      "x": 186,
+      "y": 75,
+      "w": 44,
+      "tilt": 10
+    },
+    "seasons": {
+      "christmas": {
+        "head": {
+          "x": 108,
+          "y": 67,
+          "w": 74,
+          "tilt": 7
+        }
+      },
+      "newyear": {
+        "head": {
+          "x": 96,
+          "y": 67,
+          "w": 68,
+          "tilt": -4
+        }
+      },
+      "birthday": {
+        "head": {
+          "x": 96,
+          "y": 67,
+          "w": 68,
+          "tilt": -4
+        }
+      },
+      "halloween": {
+        "head": {
+          "x": 100,
+          "y": 67,
+          "w": 78,
+          "tilt": -3
+        }
+      },
+      "santjordi": {
+        "head": {
+          "x": 116,
+          "y": 66,
+          "w": 66,
+          "tilt": 6
+        }
+      }
+    },
+    "poses": {
+      "cheer": {
+        "hand": {
+          "x": 182,
+          "y": 41,
+          "w": 44,
+          "tilt": 12
+        }
+      },
+      "sing": {
+        "hand": {
+          "x": 14,
+          "y": 65,
+          "w": 44,
+          "tilt": -14
+        },
+        "seasons": {
+          "christmas": {
+            "head": {
+              "x": 86,
+              "y": 67,
+              "w": 72,
+              "tilt": -4
+            }
+          },
+          "santjordi": {
+            "head": {
+              "x": 58,
+              "y": 67,
+              "w": 64,
+              "tilt": -36
+            }
+          }
+        }
+      },
+      "wait": {
+        "hand": {
+          "x": 169,
+          "y": 149,
+          "w": 42,
+          "tilt": 8
+        }
+      }
+    }
+  },
+  "sound": {
+    "timbre": {
+      "base": "organ",
+      "wave": "triangle",
+      "attack": 0.008,
+      "release": 0.3,
+      "partials": [
+        [2, 0.3],
+        [3, 0.12]
+      ],
+      "filter": 3200,
+      "gain": 0.85
+    },
+    "transpose": 5,
+    "jingle": {
+      "notes": "C4:0.25 F4:0.25 A4:0.25 r:0.25 C5:0.5 A5:0.5 G5:0.5 F5:0.25 G5:0.25 A5+C6+F6:1.75",
+      "tempo": 190
+    }
+  }
+}
