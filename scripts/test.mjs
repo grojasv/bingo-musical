@@ -53,13 +53,17 @@ test('only ordered Spotify ids identify a saved edition', () => {
   assert.ok(!Bingo.validGame({ ...game, fingerprint: undefined }, songs.length, fingerprint));
 });
 test('the v1 deal never changes between releases', () => {
-  const count = require('../data/editions/navidad-2026.json').songs.length;
-  assert.deepEqual(Bingo.card(147, count), [27, 29, 4, 6, 3, 32, 45, 52, 37, 14, 12, 54]);
-  const deals = Array.from({ length: 900 }, (_, i) => Bingo.card(100 + i, count));
-  assert.equal(new Set(deals.map((card) => card.join(','))).size, 900);
-  assert.equal(createHash('sha256').update(JSON.stringify(deals)).digest('hex'),
-    '7761257b20d62a232028859ca7298019f63e7f89882a37b8c25c70d57e9e2327', 'the 900 Navidad deals are frozen');
-  for (const n of [99, 1000, 100.1, '147', NaN]) assert.throws(() => Bingo.card(n, count));
+  for (const [id, card147, hash] of [
+    ['navidad-2026', [27, 29, 4, 6, 3, 32, 45, 52, 37, 14, 12, 54], '7761257b20d62a232028859ca7298019f63e7f89882a37b8c25c70d57e9e2327'],
+    ['nochevieja-2026', [55, 41, 5, 26, 3, 42, 23, 8, 56, 18, 46, 40], 'bf43928f3618d0eb046ea1b17c100ffe92caabf6005cec32a4664215a35b760e'],
+  ]) {
+    const count = require('../data/editions/' + id + '.json').songs.length;
+    assert.deepEqual(Bingo.card(147, count), card147);
+    const deals = Array.from({ length: 900 }, (_, i) => Bingo.card(100 + i, count));
+    assert.equal(new Set(deals.map((card) => card.join(','))).size, 900);
+    assert.equal(createHash('sha256').update(JSON.stringify(deals)).digest('hex'), hash, 'the 900 deals are frozen: ' + id);
+    for (const n of [99, 1000, 100.1, '147', NaN]) assert.throws(() => Bingo.card(n, count));
+  }
   assert.throws(() => Bingo.card(100, 11));
 });
 for (const count of [...editions.map((id) => require('../data/editions/' + id + '.json').songs.length), 37, 12]) {

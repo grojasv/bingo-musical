@@ -123,7 +123,7 @@ const SHELL = ['.top', '.brand', '#muteBtn', '.foot .ver', '.nav a'];
 // Phones are upright: the floor is 360×640; 390×844 and 412×915 are the common ones. 1280×720 stands for every tablet and computer.
 // Below the floor nothing is tested. A phone on its side has one screen, kit/turn.js's (below).
 const SIZES = [[360, 640], [390, 844], [412, 915], [1280, 720]];
-const cardUrl = URL_ + '#/tarjeta/navidad-2026/494';
+const cardUrl = URL_ + '#/tarjeta/nochevieja-2026/494';
 const mark = (page, n) => page.locator('.square').evaluateAll((els, count) => els.slice(0, count).forEach((e) => e.click()), n);
 async function win(page, n = 12) {
   await page.goto(cardUrl);
@@ -163,7 +163,7 @@ async function everyScreen(page) {
   await page.goto(URL_ + '#/dirigir');
   await page.waitForSelector('.qr');
   await fits(page, [...SHELL, '.invite', '.qr svg', '.pair > *'], 'invitation');
-  await page.evaluate(() => App.save('players.navidad-2026', ['Ana', 'Maximiliano Fernández', 'Tía Mari Carmen', 'Bea'].map((name, i) => ({ name, number: 200 + i }))));
+  await page.evaluate(() => App.save('players.nochevieja-2026', ['Ana', 'Maximiliano Fernández', 'Tía Mari Carmen', 'Bea'].map((name, i) => ({ name, number: 200 + i }))));
   await page.click('[href="#/jugadores"]');
   await page.click('.person');
   await fits(page, [...SHELL, '.roster input', '#add', '#editing > *', '.person', '.person span', '.person b', '.roster > .btn', '#empty'], 'players');
@@ -366,7 +366,7 @@ await test('game: join, mark, reload, sing, draw the whole edition, undo and adj
   await hub(page);
   await page.click('[data-act=join]');
   await page.waitForSelector('.player');
-  assert.match(page.url(), /#\/tarjeta\/navidad-2026\/[1-9]\d\d$/);
+  assert.match(page.url(), /#\/tarjeta\/nochevieja-2026\/[1-9]\d\d$/);
   const number = Number(page.url().split('/').pop());
   const card = await page.locator('.square').evaluateAll((els) => els.map((e) => Number(e.dataset.n)));
   assert.equal(await page.evaluate(() => locks), 1);
@@ -406,7 +406,7 @@ await test('game: join, mark, reload, sing, draw the whole edition, undo and adj
   assert.equal(await page.innerText('.invite strong'), 'bingo.rvlabs.app');
   await page.click('#next');
   assert.ok(await page.isDisabled('#next'));
-  const key = 'game.navidad-2026';
+  const key = 'game.nochevieja-2026';
   const first = await stored(page, key);
   assert.equal(first.drawn, 1);
   const href = await page.getAttribute('.spotify', 'href');
@@ -453,7 +453,7 @@ await test('game: join, mark, reload, sing, draw the whole edition, undo and adj
   await page.waitForSelector('.qr');
   assert.equal((await stored(page, key)).drawn, 0);
 });
-const marksKey = 'marks.navidad-2026.494', gameKey = 'game.navidad-2026';
+const marksKey = 'marks.nochevieja-2026.494', gameKey = 'game.nochevieja-2026';
 // Use two independent touch sequences at the original coordinates. The second
 // touch can land on an entirely different element after the first navigation.
 async function doubleTap(page, locator, delay = 150) {
@@ -527,11 +527,11 @@ await test('game: Back after changing a card cannot reclaim the previous one', {
   await page.click('[data-act=other]');
   await page.click('.confirm .btn:not(.alt)');
   await page.waitForFunction(() => document.querySelector('#heading h1')?.textContent !== 'Tarjeta 494');
-  const next = await stored(page, 'card.navidad-2026');
+  const next = await stored(page, 'card.nochevieja-2026');
   assert.notEqual(next, 494);
   await page.goBack();
   await page.waitForSelector('.hero');
-  assert.equal(await stored(page, 'card.navidad-2026'), next);
+  assert.equal(await stored(page, 'card.nochevieja-2026'), next);
 });
 await test('game: second game after singing bingo', {}, async (page) => {
   await hub(page);
@@ -614,7 +614,7 @@ const enroll = async (page, name, number) => {
   await page.keyboard.type(String(number));
   await page.click('#add');
 };
-const PEOPLE = 'players.navidad-2026';
+const PEOPLE = 'players.nochevieja-2026';
 await test('game: player list, alphabetical, no repeats, correct, remove, tap to check, kept for the next game', { width: 360, height: 640 }, async (page) => {
   await hub(page);
   await page.click('[href="#/dirigir"]');
@@ -722,9 +722,9 @@ await test('game: changing one Spotify id resets each save once, even with the s
   const first = await stored(page, gameKey);
   assert.ok(first.fingerprint);
   assert.equal((await stored(page, marksKey)).fingerprint, first.fingerprint);
-  const edition = JSON.parse(readFileSync(join(ROOT, 'data/editions/navidad-2026.json')));
+  const edition = JSON.parse(readFileSync(join(ROOT, 'data/editions/nochevieja-2026.json')));
   edition.songs[0].spotify = '0'.repeat(22);
-  await page.route('**/data/editions/navidad-2026.json', (r) => r.fulfill({ json: edition }));
+  await page.route('**/data/editions/nochevieja-2026.json', (r) => r.fulfill({ json: edition }));
   await page.reload();
   await page.waitForSelector('.start');
   assert.match(await page.innerText('.start h2'), /Lista nueva/);
@@ -745,6 +745,15 @@ await test('game: changing one Spotify id resets each save once, even with the s
   await page.reload();
   await page.waitForSelector('.player');
   assert.doesNotMatch(await page.innerText('#sing'), /Lista nueva/);
+});
+await test('game: a phone with the retired edition starts clean on the new list', { setup: { edition: 'navidad-2026', 'card.navidad-2026': 147 } }, async (page) => {
+  await page.goto(URL_ + '#/tarjeta/navidad-2026/147');
+  await page.waitForSelector('[data-act=join]');
+  assert.equal(await page.locator('#edition').count(), 0, 'one edition, no picker');
+  await page.click('[data-act=join]');
+  await page.waitForSelector('.player');
+  assert.match(page.url(), /#\/tarjeta\/nochevieja-2026\/[1-9]\d\d$/);
+  assert.equal(await page.locator('.marked').count(), 0);
 });
 await test('game: legacy data without a fingerprint never carries over', {}, async (page) => {
   await cardUp(page);
@@ -946,7 +955,7 @@ for (const [width, height, text] of [[360, 640, 100], [360, 640, 130], [1280, 72
     await fits(page, ['.kit-sheet', '.kit-sheet-head h2', '.kit-bk-hint', '.kit-bk-export', '.kit-bk-import'], 'More sheet');
   });
 }
-await test('backup: export a file, change things, import it back: exactly restored; another app\'s file is refused', { setup: { found: ['sea', 'sun'], 'card.navidad-2026': 147 } }, async (page) => {
+await test('backup: export a file, change things, import it back: exactly restored; another app\'s file is refused', { setup: { found: ['sea', 'sun'], 'card.nochevieja-2026': 147 } }, async (page) => {
   await hub(page);
   await page.locator('.kit-more-btn').click();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.kit-bk-export').click()]);
@@ -967,7 +976,7 @@ await test('backup: export a file, change things, import it back: exactly restor
   await input.setInputFiles({ name: 'mine.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
   await page.locator('.kit-bk-confirm').waitFor();
   const facts = await page.locator('.kit-bk-facts').innerText();
-  assert.match(facts, /Navidad 2026 · Tarjeta 147/, 'the app describes what the file holds');
+  assert.match(facts, /Nochevieja 2026 · Tarjeta 147/, 'the app describes what the file holds');
   assert.match(facts, /Lo que tienes ahora en este teléfono se borra y se queda lo de la copia/, 'the count line in plain words');
   await page.locator('.kit-bk-no').click(); // cancel changes nothing
   assert.equal(await stored(page, 'found').then((x) => x.join()), 'steam');
@@ -1296,7 +1305,7 @@ const readCard = (page, opts) => page.evaluate(async (o) => {
 await test('share: a card is a PNG of the asked size, not blank, with Cinta drawn and the app\'s footer, in every size', {}, async (page) => {
   await hub(page);
   for (const [size, w, h] of [[undefined, 1080, 1350], ['square', 1080, 1080], ['story', 1080, 1920]]) {
-    const r = await readCard(page, { title: '¡Bingo!', value: '147', label: 'Tarjeta', lines: ['Navidad 2026'], size });
+    const r = await readCard(page, { title: '¡Bingo!', value: '147', label: 'Tarjeta', lines: ['Nochevieja 2026'], size });
     assert.ok(r.png && r.type === 'image/png', 'a PNG');
     assert.deepEqual([r.w, r.h], [w, h], `${size || 'portrait'}: the asked size`);
     assert.ok(r.colours >= 6, `not blank (${r.colours} colours)`);
@@ -1336,7 +1345,7 @@ await test('share: with no navigator.share (GitHub\'s Linux Chrome) Save downloa
   assert.match(await page.locator('.kit-sh-msg').innerText(), /Imagen guardada y texto copiado/);
   const copied = await page.evaluate(() => window.__copied);
   assert.equal(copied.length, 1);
-  assert.match(copied[0], /^¡Bingo!: 494 Tarjeta\nNavidad 2026\nJuega tú también en Bingo Musical: https:\/\/bingo\.rvlabs\.app\/$/);
+  assert.match(copied[0], /^¡Bingo!: 494 Tarjeta\nNochevieja 2026\nJuega tú también en Bingo Musical: https:\/\/bingo\.rvlabs\.app\/$/);
   assert.equal(await page.evaluate(async () => { const c = await Kit.share.card({ title: 'x' }); return Kit.share.send(c); }), 'saved', 'send() takes the same fallback');
 });
 await test('share: where the phone can share files, Share sends the PNG through navigator.share', {}, async (page) => {
@@ -1491,7 +1500,7 @@ await test('updates: no reload on first install, waits while busy, reloads once,
   await page.click('#next');
   await page.reload();
   await page.waitForSelector('.spotify');
-  assert.equal((await stored(page, 'game.navidad-2026')).drawn, 1, 'offline host');
+  assert.equal((await stored(page, 'game.nochevieja-2026')).drawn, 1, 'offline host');
   await ctx.setOffline(false);
 });
 

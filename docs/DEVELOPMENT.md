@@ -12,7 +12,7 @@ Use Node and Google Chrome. The app has no build step. Run `npm install` once, t
 
 ## Add an edition
 
-Create `data/editions/<id>.json` and append that id to `data/editions.json`. Use a new lower-case id with dashes. The picker appears automatically with the second edition. The service worker reads the same index on install. Keep released editions immutable.
+Create `data/editions/<id>.json` and append that id to `data/editions.json`. Use a new lower-case id with dashes. The picker appears automatically with the second edition. The service worker reads the same index on install. Keep released editions immutable. For a revised playlist, make a new edition and replace the old id in the index instead of appending.
 
 To prepare a file from a private UTF-8 list of `title|artist|Spotify track id` lines, run
 `node scripts/edition.mjs raw/list.txt fiesta "Fiesta" "<playlist URL>"` with an unused id. Review the titles and ordering before release. Never commit the private list.

@@ -25,11 +25,11 @@ Ignore touch activations for 500 ms after a screen or sheet changes. Ignore a re
 
 ## Permanent card mapping
 
-A song is its one-based alphabetical number `n`. Never reorder or change the size of a released edition. Give a revised list a new id. For a pool of N songs the deal repeats the shuffled deck until it ends exactly at a card boundary, after N / gcd(N, 12) cards. The next group gets a fresh shuffle. Group seeds start at 1 for card 100. Mulberry32 drives a descending Fisher–Yates shuffle of 1 through N. Deal twelve consecutive numbers, left to right, top to bottom. This balances frequencies to within one over the entire range. The permanent reference implementation is `bingo.js`. Card 147 in Navidad 2026 is pinned in the Node tests.
+A song is its one-based alphabetical number `n`. Never reorder or change the size of a released edition. Give a revised list a new id. For a pool of N songs the deal repeats the shuffled deck until it ends exactly at a card boundary, after N / gcd(N, 12) cards. The next group gets a fresh shuffle. Group seeds start at 1 for card 100. Mulberry32 drives a descending Fisher–Yates shuffle of 1 through N. Deal twelve consecutive numbers, left to right, top to bottom. This balances frequencies to within one over the entire range. The permanent reference implementation is `bingo.js`. Card 147 of each released list is pinned in the Node tests.
 
 ## Data
 
-`data/editions.json` is an ordered array of edition ids. Each `data/editions/<id>.json` has `id`, `name`, `playlist` and `songs`. Each song has `n`, display `title`, original `full`, `artist` and a Spotify track id in `spotify`. No music ships with the app.
+`data/editions.json` is an ordered array of the playable edition ids. A revised list replaces the old id there, and the old file stays unchanged in the folder: `nochevieja-2026` (57 songs) replaced `navidad-2026` (60 songs) in 1.3.0. Its name, «Nochevieja 2026», lets the group check that every phone has the new list. Each `data/editions/<id>.json` has `id`, `name`, `playlist` and `songs`. Each song has `n`, display `title`, original `full`, `artist` and a Spotify track id in `spotify`. No music ships with the app.
 
 `data/lines.json` maps each intent to a Spanish pool under `es`. News is newest first, with an increasing integer id, version, ISO date, emoji and text under `es`.
 

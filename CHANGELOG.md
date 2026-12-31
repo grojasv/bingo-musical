@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## [1.3.0] - 2026-12-31
+### Cambios
+- Nueva edición «Nochevieja 2026», que sustituye a «Navidad 2026»: entra «Danza Kuduro» y salen «Bartolito», «Cheap Thrills», «Color Esperanza» y «Macarena». Quedan 57 canciones.
+- La lista nueva es otra edición (`nochevieja-2026`), así que las tarjetas cambian y la partida y la lista de jugadores empiezan de cero.
+- Service worker cache `bingo-musical-1.3.0`.
+
 ## [1.2.0] - 2026-12-28
 ### Added
 - Share the app: a button in the footer sends its name and address to somebody (kit 1.9.0).
